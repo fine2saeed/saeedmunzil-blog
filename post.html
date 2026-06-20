@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Loading… — Saeed Munzil</title>
+    <meta name="description" id="meta-desc" content="A personal blog by Saeed Munzil.">
+    <meta name="author" content="Saeed Munzil">
+    <link rel="canonical" id="meta-canonical" href="https://saeedmunzil.com/post.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Saeed Munzil">
+    <meta property="og:title" id="og-title" content="Saeed Munzil">
+    <meta property="og:description" id="og-desc" content="">
+    <meta property="og:image" id="og-image" content="https://saeedmunzil.com/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script id="ld-json" type="application/ld+json">{}</script>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.0/index.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.0/index.min.css">
+
+    <!-- Lucide -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter','system-ui','sans-serif'],
+                        serif: ['Playfair Display','Georgia','serif'],
+                        mono: ['JetBrains Mono','monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',
+                            400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',
+                            800:'#5b21b6',900:'#4c1d95',
+                        },
+                        accent: {
+                            50:'#fff7ed',100:'#ffedd5',200:'#fed7aa',300:'#fdba74',
+                            400:'#fb923c',500:'#f97316',600:'#ea580c',700:'#c2410c',
+                            800:'#9a3412',900:'#7c2d12',
+                        }
+                    },
+                    typography: ({ theme }) => ({
+                        DEFAULT: {
+                            css: {
+                                '--tw-prose-body': theme('colors.slate[600]'),
+                                '--tw-prose-headings': theme('colors.slate[900]'),
+                                '--tw-prose-links': theme('colors.brand[600]'),
+                                '--tw-prose-bold': theme('colors.slate[900]'),
+                                '--tw-prose-invert-body': theme('colors.slate[300]'),
+                                '--tw-prose-invert-headings': theme('colors.slate[100]'),
+                                '--tw-prose-invert-links': theme('colors.brand[400]'),
+                                '--tw-prose-invert-bold': theme('colors.slate[100]'),
+                            }
+                        }
+                    })
+                }
+            }
+        }
+    </script>
+    <!-- Tailwind Typography plugin CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/typography@0.5.10/dist/typography.min.js"></script>
+
+    <style>
+        *{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+        body{font-family:'Inter',sans-serif}
+        .font-serif{font-family:'Playfair Display',serif}
+
+        ::-webkit-scrollbar{width:10px}
+        ::-webkit-scrollbar-track{background:transparent}
+        ::-webkit-scrollbar-thumb{background:#a78bfa;border-radius:10px}
+        ::-webkit-scrollbar-thumb:hover{background:#7c3aed}
+
+        /* Reading progress */
+        #progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#8b5cf6,#f97316);z-index:200;transition:width 0.1s;width:0%}
+
+        .gradient-text{background:linear-gradient(135deg,#8b5cf6 0%,#f97316 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+        .nav-blur{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+        .dark-transition{transition:background-color 0.3s ease,color 0.3s ease,border-color 0.3s ease}
+
+        /* Skeleton */
+        .skeleton{background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 50%,#e2e8f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px}
+        .dark .skeleton{background:linear-gradient(90deg,#1e293b 25%,#334155 50%,#1e293b 75%);background-size:200% 100%}
+        @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+        /* Article prose overrides */
+        .prose-post{font-family:'Playfair Display',serif;font-size:1.15rem;line-height:1.9;color:#475569}
+        .dark .prose-post{color:#94a3b8}
+        .prose-post h2{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:#0f172a;margin-top:2.5rem;margin-bottom:1rem;line-height:1.2}
+        .dark .prose-post h2{color:#f1f5f9}
+        .prose-post h3{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:#1e293b;margin-top:2rem;margin-bottom:.75rem}
+        .dark .prose-post h3{color:#e2e8f0}
+        .prose-post h4{font-family:'Inter',sans-serif;font-size:1rem;font-weight:700;color:#334155;margin-top:1.5rem;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.05em}
+        .dark .prose-post h4{color:#cbd5e1}
+        .prose-post p{margin-bottom:1.6rem;font-family:'Inter',sans-serif;font-size:1.05rem}
+        .prose-post a{color:#7c3aed;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+        .prose-post a:hover{color:#f97316}
+        .dark .prose-post a{color:#a78bfa}
+        .dark .prose-post a:hover{color:#fb923c}
+        .prose-post strong{font-weight:700;color:#1e293b}
+        .dark .prose-post strong{color:#f1f5f9}
+        .prose-post em{font-style:italic;color:#334155}
+        .dark .prose-post em{color:#cbd5e1}
+        .prose-post blockquote{border-left:4px solid #8b5cf6;background:#f5f3ff;border-radius:0 12px 12px 0;padding:1.25rem 1.5rem;margin:2rem 0;font-style:italic;font-family:'Playfair Display',serif;font-size:1.15rem;color:#4c1d95}
+        .dark .prose-post blockquote{background:#1e1b4b;color:#c4b5fd;border-left-color:#7c3aed}
+        .prose-post blockquote p{margin-bottom:0;font-family:'Playfair Display',serif}
+        .prose-post ul{list-style:disc;padding-left:1.5rem;margin-bottom:1.5rem;font-family:'Inter',sans-serif;font-size:1.05rem}
+        .prose-post ol{list-style:decimal;padding-left:1.5rem;margin-bottom:1.5rem;font-family:'Inter',sans-serif;font-size:1.05rem}
+        .prose-post li{margin-bottom:.5rem;color:#475569}
+        .dark .prose-post li{color:#94a3b8}
+        .prose-post code{font-family:'JetBrains Mono',monospace;font-size:.85em;background:#f1f5f9;color:#7c3aed;padding:.15em .4em;border-radius:6px}
+        .dark .prose-post code{background:#1e293b;color:#a78bfa}
+        .prose-post pre{background:#0f172a;border-radius:12px;padding:1.5rem;margin:1.75rem 0;overflow-x:auto}
+        .prose-post pre code{background:none;color:#e2e8f0;font-size:.9rem;padding:0}
+        .prose-post img{max-width:100%;border-radius:16px;margin:2rem auto;display:block;box-shadow:0 20px 60px -10px rgba(0,0,0,.15)}
+        .prose-post hr{border:none;border-top:1px solid #e2e8f0;margin:3rem 0}
+        .dark .prose-post hr{border-top-color:#334155}
+        .prose-post table{width:100%;border-collapse:collapse;margin:1.75rem 0;font-family:'Inter',sans-serif;font-size:.95rem}
+        .prose-post th{background:#f5f3ff;color:#4c1d95;padding:.75rem 1rem;border:1px solid #ddd6fe;text-align:left;font-weight:600}
+        .dark .prose-post th{background:#1e1b4b;color:#c4b5fd;border-color:#312e81}
+        .prose-post td{padding:.75rem 1rem;border:1px solid #e2e8f0;color:#475569}
+        .dark .prose-post td{border-color:#334155;color:#94a3b8}
+
+        /* TOC active */
+        .toc-link.active{color:#7c3aed;font-weight:600;border-left-color:#7c3aed}
+        .dark .toc-link.active{color:#a78bfa;border-left-color:#a78bfa}
+        .toc-link{border-left:2px solid transparent;padding-left:.75rem;transition:all .2s;color:#94a3b8;font-size:.8rem;display:block;padding-top:.25rem;padding-bottom:.25rem;line-height:1.4}
+        .toc-link:hover{color:#7c3aed;border-left-color:#c4b5fd}
+        .dark .toc-link:hover{color:#a78bfa}
+
+        /* Related card hover */
+        .rel-card{transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+        .rel-card:hover{transform:translateY(-6px)}
+        .rel-card:hover .rel-img{transform:scale(1.06)}
+        .rel-img{transition:transform 0.5s cubic-bezier(0.4,0,0.2,1)}
+
+        /* Reveal */
+        .reveal{opacity:0;transform:translateY(20px);transition:all 0.7s cubic-bezier(0.4,0,0.2,1)}
+        .reveal.active{opacity:1;transform:translateY(0)}
+
+        /* Share btn */
+        .share-btn{transition:all .2s;display:flex;align-items:center;gap:.5rem;padding:.5rem .9rem;border-radius:8px;font-size:.8rem;font-weight:500;border:1px solid}
+        .share-btn:hover{transform:translateY(-1px)}
+
+        /* Back to top */
+        #back-to-top{transition:all .3s}
+    </style>
+</head>
+<body class="bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 dark-transition">
+
+<!-- Reading Progress -->
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-40 nav-blur bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/50 dark:border-slate-800/50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 lg:h-20">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:scale-110 transition-transform">S</div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-xl font-bold leading-none">Saeed<span class="gradient-text">Munzil</span></span>
+                    <span class="text-[10px] text-slate-500 dark:text-slate-400 tracking-wider uppercase">Ideas · Knowledge · Growth</span>
+                </div>
+            </a>
+
+            <!-- Desktop links -->
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="index.html#home" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-400 transition">Home</a>
+                <a href="index.html#articles" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-400 transition">Articles</a>
+                <a href="index.html#categories" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-400 transition">Categories</a>
+                <a href="index.html#about" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+                <a href="https://saeededu.com" target="_blank" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-400 transition flex items-center gap-1">saeededu.com <i data-lucide="external-link" class="w-3 h-3"></i></a>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-2">
+                <a href="index.html#articles" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> All Articles
+                </a>
+                <button onclick="toggleTheme()" class="p-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition" aria-label="Toggle theme">
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                </button>
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="lg:hidden hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+        <div class="px-4 py-4 space-y-2">
+            <a href="index.html#home" class="block px-4 py-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Home</a>
+            <a href="index.html#articles" class="block px-4 py-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">All Articles</a>
+            <a href="index.html#categories" class="block px-4 py-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Categories</a>
+            <a href="index.html#about" class="block px-4 py-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">About</a>
+            <a href="https://saeededu.com" target="_blank" class="block px-4 py-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">saeededu.com</a>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT (JS fills this) -->
+<main id="post-main" class="pt-20">
+
+    <!-- LOADING SKELETON -->
+    <div id="post-skeleton">
+        <!-- Hero skeleton -->
+        <div class="relative h-72 md:h-96 lg:h-[480px] skeleton"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid lg:grid-cols-[1fr_300px] gap-12">
+                <div class="space-y-4">
+                    <div class="skeleton h-4 w-32"></div>
+                    <div class="skeleton h-10 w-full"></div>
+                    <div class="skeleton h-10 w-3/4"></div>
+                    <div class="skeleton h-4 w-48 mt-2"></div>
+                    <div class="mt-8 space-y-3">
+                        <div class="skeleton h-4 w-full"></div>
+                        <div class="skeleton h-4 w-full"></div>
+                        <div class="skeleton h-4 w-5/6"></div>
+                        <div class="skeleton h-4 w-full"></div>
+                        <div class="skeleton h-4 w-2/3"></div>
+                    </div>
+                </div>
+                <div class="hidden lg:block space-y-4">
+                    <div class="skeleton h-48 w-full rounded-2xl"></div>
+                    <div class="skeleton h-36 w-full rounded-2xl"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- NEWSLETTER (always visible) -->
+<section id="newsletter" class="py-16 lg:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative rounded-3xl p-8 lg:p-16 overflow-hidden reveal" style="background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 50%,#ea580c 100%)">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-orange-500/30 rounded-full blur-3xl"></div>
+            <div class="relative text-center text-white">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium mb-6">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> Join 12,000+ readers
+                </div>
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold mb-4">Get weekly insights in your inbox</h2>
+                <p class="text-white/80 max-w-2xl mx-auto mb-8 text-lg">Subscribe to receive my latest articles, curated resources, and exclusive content on education, learning, and personal growth.</p>
+                <form onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                    <input type="email" required placeholder="Enter your email address"
+                        class="flex-1 px-6 py-4 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/50">
+                    <button type="submit" class="px-8 py-4 bg-white text-purple-700 rounded-xl font-semibold hover:shadow-xl transition flex items-center justify-center gap-2">
+                        Subscribe <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+                <p class="text-white/60 text-sm mt-4">No spam, ever. Unsubscribe anytime.</p>
+                <div id="subscribe-success" class="hidden mt-6 p-4 bg-white/20 backdrop-blur-sm rounded-xl">
+                    <div class="flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle" class="w-5 h-5"></i>
+                        <span class="font-medium">Welcome aboard! Check your inbox to confirm.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 dark:bg-slate-950 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div>
+                <a href="index.html" class="flex items-center gap-2 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-orange-500 flex items-center justify-center text-white font-bold text-lg">S</div>
+                    <span class="font-serif text-xl font-bold text-white">Saeed<span class="text-purple-400">Munzil</span></span>
+                </a>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">A personal space for exploring educational insights, sharing thoughts on learning, and building a community of curious minds.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition"><i data-lucide="github" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="index.html#home" class="hover:text-purple-400 transition">Home</a></li>
+                    <li><a href="index.html#articles" class="hover:text-purple-400 transition">Articles</a></li>
+                    <li><a href="index.html#categories" class="hover:text-purple-400 transition">Categories</a></li>
+                    <li><a href="index.html#about" class="hover:text-purple-400 transition">About</a></li>
+                    <li><a href="#newsletter" class="hover:text-purple-400 transition">Newsletter</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Categories</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="index.html#categories" class="hover:text-purple-400 transition">Education</a></li>
+                    <li><a href="index.html#categories" class="hover:text-purple-400 transition">Technology</a></li>
+                    <li><a href="index.html#categories" class="hover:text-purple-400 transition">Philosophy</a></li>
+                    <li><a href="index.html#categories" class="hover:text-purple-400 transition">Productivity</a></li>
+                    <li><a href="index.html#categories" class="hover:text-purple-400 transition">Career</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Get in Touch</h4>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-purple-400"></i><a href="mailto:hello@saeedmunzil.com" class="hover:text-purple-400 transition">hello@saeedmunzil.com</a></li>
+                    <li class="flex items-center gap-2"><i data-lucide="globe" class="w-4 h-4 text-purple-400"></i><a href="https://saeededu.com" target="_blank" class="hover:text-purple-400 transition">saeededu.com</a></li>
+                    <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-purple-400"></i><span>Worldwide</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-sm text-slate-500">© 2026 Saeed Munzil. All rights reserved.</p>
+            <div class="flex gap-6 text-sm text-slate-500">
+                <a href="#" class="hover:text-purple-400 transition">Privacy Policy</a>
+                <a href="#" class="hover:text-purple-400 transition">Terms of Service</a>
+                <a href="#" class="hover:text-purple-400 transition">RSS Feed</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="back-to-top" onclick="scrollToTop()" class="fixed bottom-6 right-6 w-12 h-12 bg-brand-600 text-white rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all opacity-0 invisible z-30 flex items-center justify-center">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+</button>
+
+<script>
+    // ── SANITY CONFIG ──
+    const SANITY_PROJECT_ID = 'hmxyhjls';
+    const SANITY_DATASET    = 'production';
+    const SANITY_API_VER    = '2024-01-01';
+
+    function sanityURL(q) {
+        return `https://${SANITY_PROJECT_ID}.apicdn.sanity.io/v${SANITY_API_VER}/data/query/${SANITY_DATASET}?query=${encodeURIComponent(q)}`;
+    }
+
+    function getSlug() {
+        return new URLSearchParams(location.search).get('slug') || '';
+    }
+
+    function fmtDate(d) {
+        return d ? new Date(d).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' }) : '';
+    }
+
+    // ── PORTABLE TEXT → HTML ──
+    function renderBlocks(blocks) {
+        if (!blocks || !blocks.length) return '<p>No content available for this article yet.</p>';
+
+        return blocks.map(block => {
+            // Handle image blocks
+            if (block._type === 'image') {
+                const url = block.asset?.url || '';
+                const alt = block.alt || '';
+                return url ? `<img src="${url}" alt="${alt}" loading="lazy">` : '';
+            }
+
+            if (block._type !== 'block') return '';
+
+            const tag = {
+                h1: 'h1', h2: 'h2', h3: 'h3', h4: 'h4',
+                blockquote: 'blockquote', normal: 'p'
+            }[block.style] || 'p';
+
+            const inner = (block.children || []).map(span => {
+                let t = (span.text || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+
+                if (!span.marks || !span.marks.length) return t;
+
+                return span.marks.reduce((acc, mark) => {
+                    if (mark === 'strong')    return `<strong>${acc}</strong>`;
+                    if (mark === 'em')        return `<em>${acc}</em>`;
+                    if (mark === 'code')      return `<code>${acc}</code>`;
+                    if (mark === 'underline') return `<u>${acc}</u>`;
+                    if (mark === 'strike')    return `<s>${acc}</s>`;
+                    // Link mark — find in markDefs
+                    const def = (block.markDefs || []).find(d => d._key === mark);
+                    if (def && def._type === 'link') {
+                        const target = def.blank ? ' target="_blank" rel="noopener"' : '';
+                        return `<a href="${def.href}"${target}>${acc}</a>`;
+                    }
+                    return acc;
+                }, t);
+            }).join('');
+
+            if (tag === 'blockquote') return `<blockquote><p>${inner}</p></blockquote>`;
+            return `<${tag}>${inner}</${tag}>`;
+        }).join('\n');
+    }
+
+    // ── BUILD TOC ──
+    function buildTOC(container) {
+        const headings = [...container.querySelectorAll('h2, h3')];
+        if (headings.length < 2) return null;
+
+        headings.forEach((h, i) => { h.id = `section-${i}`; });
+
+        const items = headings.map((h, i) => {
+            const isH3 = h.tagName === 'H3';
+            return `<li class="${isH3 ? 'ml-3' : ''}">
+                <a href="#section-${i}" class="toc-link ${isH3 ? 'text-xs' : 'text-sm font-medium'}"
+                   onclick="smoothScrollTo('section-${i}');return false">
+                    ${h.textContent}
+                </a>
+            </li>`;
+        }).join('');
+
+        return `<ol class="space-y-1">${items}</ol>`;
+    }
+
+    function smoothScrollTo(id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ── FETCH SINGLE POST ──
+    async function fetchPost(slug) {
+        const q = `*[_type=="post" && slug.current=="${slug}"][0]{
+            _id, title, slug, excerpt, category, publishedAt, readTime, featured,
+            body[]{ _type, _key, style, children[]{ text, marks }, markDefs[]{ _key, _type, href, blank }, "asset": asset->{ url }, alt },
+            "coverImage": coverImage.asset->url
+        }`;
+        const r = await fetch(sanityURL(q));
+        const d = await r.json();
+        return d.result || null;
+    }
+
+    // ── FETCH RELATED ──
+    async function fetchRelated(category, excludeId) {
+        const q = `*[_type=="post" && category=="${category}" && _id!="${excludeId}"] | order(publishedAt desc)[0..2]{
+            _id, title, slug, category, publishedAt, readTime, excerpt,
+            "coverImage": coverImage.asset->url
+        }`;
+        const r = await fetch(sanityURL(q));
+        const d = await r.json();
+        return d.result || [];
+    }
+
+    // ── FETCH PREV / NEXT ──
+    async function fetchPrevNext(publishedAt) {
+        const qPrev = `*[_type=="post" && publishedAt < "${publishedAt}"] | order(publishedAt desc)[0]{ title, slug }`;
+        const qNext = `*[_type=="post" && publishedAt > "${publishedAt}"] | order(publishedAt asc)[0]{ title, slug }`;
+        const [rp, rn] = await Promise.all([fetch(sanityURL(qPrev)), fetch(sanityURL(qNext))]);
+        const [dp, dn] = await Promise.all([rp.json(), rn.json()]);
+        return { prev: dp.result || null, next: dn.result || null };
+    }
+
+    // ── CAT COLOUR MAP ──
+    const CAT_COLORS = {
+        Education:   'bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300',
+        Technology:  'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
+        Philosophy:  'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300',
+        Productivity:'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
+        Career:      'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300',
+        Books:       'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300',
+        Science:     'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300',
+        Personal:    'bg-pink-100 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300',
+    };
+    function catColor(cat) { return CAT_COLORS[cat] || 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'; }
+
+    // ── RENDER POST ──
+    function renderPost(post, bodyHTML, related, prevNext) {
+        const slug = post.slug?.current || post._id;
+        const url = `https://saeedmunzil.com/post.html?slug=${slug}`;
+
+        // Update meta
+        document.title = `${post.title} — Saeed Munzil`;
+        document.getElementById('page-title').textContent = `${post.title} — Saeed Munzil`;
+        document.getElementById('meta-desc').content = post.excerpt || '';
+        document.getElementById('meta-canonical').href = url;
+        document.getElementById('og-title').content = post.title;
+        document.getElementById('og-desc').content = post.excerpt || '';
+        if (post.coverImage) document.getElementById('og-image').content = post.coverImage;
+        document.getElementById('ld-json').textContent = JSON.stringify({
+            "@context": "https://schema.org", "@type": "BlogPosting",
+            "headline": post.title, "description": post.excerpt || '',
+            "author": { "@type": "Person", "name": "Saeed Munzil", "url": "https://saeedmunzil.com" },
+            "datePublished": post.publishedAt, "url": url,
+            "image": post.coverImage || 'https://saeedmunzil.com/og.jpg'
+        });
+
+        // Related cards HTML
+        const relHTML = related.length ? related.map(p => `
+            <a href="post.html?slug=${p.slug?.current || p._id}" class="rel-card group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col">
+                <div class="relative aspect-[16/10] overflow-hidden">
+                    ${p.coverImage
+                        ? `<img src="${p.coverImage}" alt="${p.title}" class="rel-img w-full h-full object-cover">`
+                        : `<div class="w-full h-full bg-gradient-to-br from-brand-100 to-accent-100 dark:from-brand-900/30 dark:to-accent-900/30 flex items-center justify-center"><i data-lucide="file-text" class="w-10 h-10 text-brand-400 opacity-40"></i></div>`
+                    }
+                    <div class="absolute top-3 left-3">
+                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full ${catColor(p.category)}">${p.category}</span>
+                    </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="text-xs text-slate-400 mb-2 flex items-center gap-2">
+                        <span>${fmtDate(p.publishedAt)}</span>
+                        <span>·</span>
+                        <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i>${p.readTime || 5} min</span>
+                    </div>
+                    <h4 class="font-serif font-bold text-base leading-snug group-hover:text-brand-600 dark:group-hover:text-brand-400 transition line-clamp-2 mb-2">${p.title}</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 flex-1">${p.excerpt || ''}</p>
+                    <span class="mt-4 inline-flex items-center gap-1 text-brand-600 dark:text-brand-400 text-sm font-medium group-hover:gap-2 transition-all">
+                        Read <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                </div>
+            </a>`).join('') :
+            `<div class="col-span-3 text-center py-8 text-slate-400 text-sm">
+                <i data-lucide="file-text" class="w-8 h-8 mx-auto mb-2 opacity-30"></i>
+                <p>No related articles yet.</p>
+            </div>`;
+
+        // Prev/Next HTML
+        const prevHTML = prevNext.prev ? `
+            <a href="post.html?slug=${prevNext.prev.slug?.current}" class="group flex items-start gap-3 p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition">
+                <i data-lucide="arrow-left" class="w-5 h-5 text-slate-400 group-hover:text-brand-500 flex-shrink-0 mt-0.5 transition"></i>
+                <div>
+                    <div class="text-xs text-slate-400 mb-1 uppercase tracking-wider">Previous</div>
+                    <div class="font-serif font-bold text-sm leading-snug group-hover:text-brand-600 dark:group-hover:text-brand-400 transition line-clamp-2">${prevNext.prev.title}</div>
+                </div>
+            </a>` : '<div></div>';
+
+        const nextHTML = prevNext.next ? `
+            <a href="post.html?slug=${prevNext.next.slug?.current}" class="group flex items-start gap-3 p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition text-right justify-end">
+                <div>
+                    <div class="text-xs text-slate-400 mb-1 uppercase tracking-wider">Next</div>
+                    <div class="font-serif font-bold text-sm leading-snug group-hover:text-brand-600 dark:group-hover:text-brand-400 transition line-clamp-2">${prevNext.next.title}</div>
+                </div>
+                <i data-lucide="arrow-right" class="w-5 h-5 text-slate-400 group-hover:text-brand-500 flex-shrink-0 mt-0.5 transition"></i>
+            </a>` : '<div></div>';
+
+        // Inject full post
+        document.getElementById('post-main').innerHTML = `
+
+            <!-- HERO IMAGE / HEADER -->
+            <div class="relative">
+                ${post.coverImage ? `
+                <div class="relative h-72 md:h-96 lg:h-[520px] overflow-hidden">
+                    <img src="${post.coverImage}" alt="${post.title}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/30 to-transparent"></div>
+                    <!-- Overlaid category + meta on image -->
+                    <div class="absolute bottom-0 left-0 right-0 p-6 md:p-12">
+                        <div class="max-w-4xl mx-auto">
+                            <nav class="flex items-center gap-2 text-xs text-white/60 mb-4">
+                                <a href="index.html" class="hover:text-white transition">Home</a>
+                                <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                                <a href="index.html#articles" class="hover:text-white transition">Articles</a>
+                                <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                                <span class="text-white/80">${post.category || 'Article'}</span>
+                            </nav>
+                            <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-white/20 backdrop-blur-sm text-white border border-white/20 mb-4">${post.category || 'Article'}</span>
+                            <h1 class="font-serif text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">${post.title}</h1>
+                            <div class="flex flex-wrap items-center gap-4 text-sm text-white/70">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">S</div>
+                                    <span class="font-medium text-white">Saeed Munzil</span>
+                                </div>
+                                <span>·</span>
+                                <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-4 h-4"></i>${fmtDate(post.publishedAt)}</span>
+                                <span>·</span>
+                                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i>${post.readTime || 5} min read</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>` : `
+                <!-- No cover image: text-only header -->
+                <div class="bg-gradient-to-br from-brand-50 via-white to-accent-50 dark:from-slate-900 dark:via-slate-950 dark:to-slate-900 pt-12 pb-12 px-4">
+                    <div class="max-w-4xl mx-auto">
+                        <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6">
+                            <a href="index.html" class="hover:text-brand-500 transition">Home</a>
+                            <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                            <a href="index.html#articles" class="hover:text-brand-500 transition">Articles</a>
+                            <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                            <span>${post.category || 'Article'}</span>
+                        </nav>
+                        <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full mb-4 ${catColor(post.category)}">${post.category || 'Article'}</span>
+                        <h1 class="font-serif text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">${post.title}</h1>
+                        ${post.excerpt ? `<p class="text-lg md:text-xl text-slate-500 dark:text-slate-400 leading-relaxed max-w-3xl mb-6">${post.excerpt}</p>` : ''}
+                        <div class="flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white text-xs font-bold">S</div>
+                                <span class="font-medium text-slate-700 dark:text-slate-300">Saeed Munzil</span>
+                            </div>
+                            <span>·</span>
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-4 h-4"></i>${fmtDate(post.publishedAt)}</span>
+                            <span>·</span>
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i>${post.readTime || 5} min read</span>
+                        </div>
+                    </div>
+                </div>`}
+            </div>
+
+            <!-- ARTICLE LAYOUT: body + sidebar -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid lg:grid-cols-[1fr_300px] gap-12 items-start">
+
+                    <!-- BODY -->
+                    <article>
+                        ${post.coverImage && post.excerpt ? `
+                        <p class="text-lg md:text-xl text-slate-500 dark:text-slate-400 leading-relaxed mb-8 pb-8 border-b border-slate-100 dark:border-slate-800">${post.excerpt}</p>` : ''}
+
+                        <div id="article-body" class="prose-post">
+                            ${bodyHTML}
+                        </div>
+
+                        <!-- Tags / category -->
+                        <div class="mt-10 pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 text-sm rounded-full ${catColor(post.category)} font-medium">${post.category || 'Article'}</span>
+                            <span class="px-3 py-1.5 text-sm rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Saeed Munzil</span>
+                            <span class="px-3 py-1.5 text-sm rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">saeedmunzil.com</span>
+                        </div>
+
+                        <!-- Author card -->
+                        <div class="mt-10 p-6 lg:p-8 bg-gradient-to-br from-brand-50 to-accent-50 dark:from-slate-900 dark:to-slate-800 rounded-2xl border border-brand-100 dark:border-slate-700 flex gap-5 items-start">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white text-2xl font-bold flex-shrink-0">S</div>
+                            <div>
+                                <div class="text-xs text-brand-600 dark:text-brand-400 font-semibold uppercase tracking-wider mb-1">Written by</div>
+                                <div class="font-serif text-xl font-bold mb-2">Saeed Munzil</div>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Educator, writer, and lifelong learner. I write about education, technology, and the ideas worth sharing at <a href="https://saeedmunzil.com" class="text-brand-600 dark:text-brand-400 font-medium hover:underline">saeedmunzil.com</a>.</p>
+                                <div class="flex gap-2 mt-4">
+                                    <a href="#" class="w-8 h-8 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600 flex items-center justify-center hover:border-brand-400 hover:text-brand-600 transition"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                                    <a href="#" class="w-8 h-8 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600 flex items-center justify-center hover:border-brand-400 hover:text-brand-600 transition"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Prev / Next nav -->
+                        <div class="mt-10 grid sm:grid-cols-2 gap-4">
+                            ${prevHTML}
+                            ${nextHTML}
+                        </div>
+                    </article>
+
+                    <!-- SIDEBAR -->
+                    <aside class="hidden lg:flex flex-col gap-6 sticky top-28">
+
+                        <!-- TOC -->
+                        <div id="toc-block" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hidden">
+                            <h3 class="font-semibold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-2">
+                                <i data-lucide="list" class="w-4 h-4"></i> Contents
+                            </h3>
+                            <div id="toc-list"></div>
+                        </div>
+
+                        <!-- Share -->
+                        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+                            <h3 class="font-semibold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-2">
+                                <i data-lucide="share-2" class="w-4 h-4"></i> Share
+                            </h3>
+                            <div class="flex flex-col gap-2">
+                                <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(url)}" target="_blank" rel="noopener"
+                                   class="share-btn border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-blue-400 hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20">
+                                    <i data-lucide="twitter" class="w-4 h-4"></i> Share on X
+                                </a>
+                                <a href="https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(url)}&title=${encodeURIComponent(post.title)}" target="_blank" rel="noopener"
+                                   class="share-btn border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20">
+                                    <i data-lucide="linkedin" class="w-4 h-4"></i> Share on LinkedIn
+                                </a>
+                                <button onclick="copyLink('${url}')"
+                                   class="share-btn border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-brand-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20">
+                                    <i data-lucide="link" class="w-4 h-4"></i> <span id="copy-label">Copy Link</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Reading info -->
+                        <div class="bg-gradient-to-br from-brand-50 to-accent-50 dark:from-slate-900 dark:to-slate-800 rounded-2xl border border-brand-100 dark:border-slate-700 p-5">
+                            <h3 class="font-semibold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4"></i> Article Info
+                            </h3>
+                            <dl class="space-y-2 text-sm">
+                                <div class="flex justify-between"><dt class="text-slate-500 dark:text-slate-400">Published</dt><dd class="font-medium text-right">${fmtDate(post.publishedAt)}</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500 dark:text-slate-400">Category</dt><dd class="font-medium">${post.category || '—'}</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500 dark:text-slate-400">Read time</dt><dd class="font-medium">${post.readTime || 5} min</dd></div>
+                            </dl>
+                            <div class="mt-4 pt-4 border-t border-brand-100 dark:border-slate-700">
+                                <div class="text-xs text-slate-400 mb-1">Reading progress</div>
+                                <div class="h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                    <div id="sidebar-progress" class="h-full rounded-full transition-all duration-100" style="width:0%;background:linear-gradient(90deg,#8b5cf6,#f97316)"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- RELATED POSTS -->
+            ${related.length ? `
+            <section class="bg-slate-50 dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-800 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="mb-8">
+                        <span class="text-sm font-semibold text-brand-600 dark:text-brand-400 tracking-wider uppercase">Keep Reading</span>
+                        <h2 class="font-serif text-3xl lg:text-4xl font-bold mt-1">Related Articles</h2>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${relHTML}
+                    </div>
+                </div>
+            </section>` : ''}
+        `;
+
+        // Build TOC after DOM inject
+        const articleBody = document.getElementById('article-body');
+        const tocBlock = document.getElementById('toc-block');
+        const tocList = document.getElementById('toc-list');
+
+        if (articleBody && tocBlock && tocList) {
+            const tocHTML = buildTOC(articleBody);
+            if (tocHTML) {
+                tocList.innerHTML = tocHTML;
+                tocBlock.classList.remove('hidden');
+            }
+        }
+
+        // Re-init lucide icons
+        lucide.createIcons();
+
+        // Observe reveal elements
+        setTimeout(() => {
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+        }, 50);
+    }
+
+    // ── ERROR STATE ──
+    function renderError(msg) {
+        document.getElementById('post-skeleton').remove();
+        document.getElementById('post-main').insertAdjacentHTML('afterbegin', `
+            <div class="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-24">
+                <div class="w-20 h-20 bg-brand-100 dark:bg-brand-900/30 rounded-full flex items-center justify-center mb-6">
+                    <i data-lucide="file-x" class="w-10 h-10 text-brand-500"></i>
+                </div>
+                <h1 class="font-serif text-4xl font-bold mb-3">Article Not Found</h1>
+                <p class="text-slate-500 dark:text-slate-400 max-w-md mb-8">${msg || 'The article you\'re looking for may have been moved or doesn\'t exist.'}</p>
+                <a href="index.html" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-600 to-accent-600 text-white rounded-xl font-medium hover:shadow-lg transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to All Articles
+                </a>
+            </div>`);
+        lucide.createIcons();
+    }
+
+    // ── COPY LINK ──
+    function copyLink(url) {
+        navigator.clipboard.writeText(url).then(() => {
+            const el = document.getElementById('copy-label');
+            if (el) {
+                el.textContent = 'Copied! ✓';
+                setTimeout(() => el.textContent = 'Copy Link', 2000);
+            }
+        }).catch(() => {
+            // Fallback for older browsers
+            const ta = document.createElement('textarea');
+            ta.value = url;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            const el = document.getElementById('copy-label');
+            if (el) { el.textContent = 'Copied! ✓'; setTimeout(() => el.textContent = 'Copy Link', 2000); }
+        });
+    }
+
+    // ── SCROLL EFFECTS ──
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+        // Top progress bar
+        document.getElementById('progress-bar').style.width = pct + '%';
+
+        // Sidebar progress bar
+        const sp = document.getElementById('sidebar-progress');
+        if (sp) sp.style.width = pct + '%';
+
+        // Back to top
+        const btt = document.getElementById('back-to-top');
+        if (scrollTop > 500) {
+            btt.classList.remove('opacity-0', 'invisible');
+            btt.classList.add('opacity-100', 'visible');
+        } else {
+            btt.classList.add('opacity-0', 'invisible');
+            btt.classList.remove('opacity-100', 'visible');
+        }
+
+        // TOC active link
+        const articleBody = document.getElementById('article-body');
+        if (articleBody) {
+            const headings = [...articleBody.querySelectorAll('h2, h3')];
+            const tocLinks = [...document.querySelectorAll('.toc-link')];
+            let active = null;
+            headings.forEach(h => { if (window.scrollY >= h.offsetTop - 120) active = h.id; });
+            tocLinks.forEach(l => {
+                l.classList.remove('active');
+                if (active && l.getAttribute('href') === `#${active}`) l.classList.add('active');
+            });
+        }
+
+        // Navbar shadow
+        const nav = document.getElementById('navbar');
+        nav.style.boxShadow = scrollTop > 20 ? '0 4px 30px rgba(0,0,0,0.08)' : 'none';
+    }, { passive: true });
+
+    // ── THEME ──
+    function toggleTheme() {
+        const html = document.documentElement;
+        if (html.classList.contains('dark')) {
+            html.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+        } else {
+            html.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+        }
+    }
+    if (localStorage.getItem('theme') === 'dark' ||
+        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    }
+
+    // ── MOBILE MENU ──
+    function toggleMobileMenu() {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // ── NEWSLETTER ──
+    function handleSubscribe(e) {
+        e.preventDefault();
+        const s = document.getElementById('subscribe-success');
+        s.classList.remove('hidden');
+        e.target.reset();
+        setTimeout(() => s.classList.add('hidden'), 5000);
+    }
+
+    // ── REVEAL OBSERVER (for newsletter section etc) ──
+    const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    // ── INIT ──
+    document.addEventListener('DOMContentLoaded', async () => {
+        lucide.createIcons();
+
+        const slug = getSlug();
+        if (!slug) { renderError('No article slug provided in the URL.'); return; }
+
+        try {
+            const post = await fetchPost(slug);
+            if (!post) { renderError(`No article found with slug "${slug}".`); return; }
+
+            const bodyHTML = renderBlocks(post.body);
+
+            const [related, prevNext] = await Promise.all([
+                fetchRelated(post.category || '', post._id),
+                fetchPrevNext(post.publishedAt)
+            ]);
+
+            // Remove skeleton
+            const skel = document.getElementById('post-skeleton');
+            if (skel) skel.remove();
+
+            renderPost(post, bodyHTML, related, prevNext);
+
+        } catch (err) {
+            console.error('Post load error:', err);
+            renderError('Failed to load the article. Please try again.');
+        }
+    });
+</script>
+</body>
+</html>
